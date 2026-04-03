@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id" oncontextmenu="return false" onselectstart="return false">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PRC Assessment Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --navy: #0b2340; --gold: #d4a017; --ivory: #f9f9f9; --dark: #050505; }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; background: radial-gradient(circle at center, #1a3a5f 0%, #050505 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: white; -webkit-user-select: none; user-select: none; }
+        
+        .container { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); padding: 40px; border-radius: 24px; border: 1px solid rgba(212, 160, 23, 0.3); width: 100%; max-width: 480px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+        .brand-logo { font-size: 3rem; color: var(--gold); margin-bottom: 10px; }
+        
+        .welcome-text { margin-bottom: 30px; }
+        .welcome-text h2 { font-weight: 300; letter-spacing: 2px; margin: 5px 0; }
+        .welcome-text p { color: #888; font-size: 0.85rem; }
+
+        .test-list { list-style: none; padding: 0; margin: 20px 0; text-align: left; }
+        .test-item { background: rgba(255,255,255,0.06); margin-bottom: 12px; padding: 16px; border-radius: 12px; border-left: 4px solid var(--gold); display: flex; justify-content: space-between; align-items: center; transition: 0.3s; cursor: pointer; text-decoration: none; color: white; }
+        .test-item:hover { background: rgba(212, 160, 23, 0.15); transform: translateX(8px); }
+        .test-item i.fa-chevron-right { font-size: 0.8rem; opacity: 0.5; }
+
+        .expired-notice { display: none; color: #ff4d4d; background: rgba(255, 77, 77, 0.1); padding: 20px; border-radius: 12px; border: 1px solid #ff4d4d; font-weight: bold; }
+        
+        .footer { margin-top: 30px; font-size: 0.7rem; color: #555; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; line-height: 1.5; }
+    </style>
+</head>
+<body onkeydown="return (event.keyCode != 123)">
+
+    <div class="container">
+        <div id="activeContent">
+            <div class="brand-logo"><i class="fas fa-layer-group"></i></div>
+            <div class="welcome-text">
+                <h2>PERSONA RESEARCH</h2>
+                <p>Digital Assessment Portal - GitHub Version</p>
+            </div>
+
+            <p style="color:var(--gold); font-size: 0.8rem; text-align: left; margin-bottom: 10px; letter-spacing: 1px;">MODUL TERSEDIA:</p>
+            <div id="linkContainer" class="test-list">
+                </div>
+        </div>
+
+        <div id="expiredNotice" class="expired-notice">
+            <i class="fas fa-calendar-times" style="font-size: 2rem; margin-bottom: 10px;"></i><br>
+            MASA BERLAKU AKSES TELAH BERAKHIR<br>
+            (01 JULI 2026)
+        </div>
+
+        <div class="footer">
+            <b>SECURE ACCESS PROTOCOL</b><br>
+            Unlimited Devices | Expired: 01 Juli 2026
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            expDate: new Date("2026-07-01T23:59:59"),
+            modules: [
+                { name: "Tes Kecermatan (Level 1)", url: "huruflvl1.html" },
+                { name: "Simulasi Huruf Advanced", url: "hurufadv1.html" },
+                { name: "CAT Kecerdasan Umum", url: "teskecerdasan1.html" },
+                { name: "Asesmen Kepribadian (Likert)", url: "adv3likert.html" },
+                { name: "Simulasi TKP 250 Soal", url: "tkp250.html" }
+            ]
+        };
+
+        function initPortal() {
+            const now = new Date();
+            const activeContent = document.getElementById('activeContent');
+            const expiredNotice = document.getElementById('expiredNotice');
+            const container = document.getElementById('linkContainer');
+
+            // 1. Validasi Expired
+            if (now > CONFIG.expDate) {
+                activeContent.style.display = 'none';
+                expiredNotice.style.display = 'block';
+                return;
+            }
+
+            // 2. Shuffle Modul
+            const shuffled = CONFIG.modules.sort(() => Math.random() - 0.5);
+
+            // 3. Render Modul
+            container.innerHTML = shuffled.map(m => `
+                <a href="${m.url}" class="test-item">
+                    <span><i class="fas fa-file-alt" style="margin-right:12px; color:var(--gold);"></i> ${m.name}</span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            `).join('');
+        }
+
+        // Jalankan saat load
+        initPortal();
+
+        // Security: Blokir Inspect Element
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) {
+                return false;
+            }
+        };
+    </script>
+</body>
+</html>
